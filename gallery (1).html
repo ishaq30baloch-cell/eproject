@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GALLERY | BagBag – premium bags for women</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lightbox CSS (optional but kept for possible expansion) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/css/lightbox.min.css">
+    <!-- AOS animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f0f8ff;
+            overflow-x: hidden;
+            color: #0a1929;
+        }
+
+        /* Header styles (consistent with home) */
+        .header {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        .header.scrolled { padding: 5px 0; background: rgba(255,255,255,0.98); }
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+        }
+        .logo img { height: 55px; transition: transform 0.5s ease; }
+        .logo:hover img { transform: scale(1.1) rotate(5deg); }
+
+        .navigation ul {
+            list-style: none; display: flex; gap: 30px; margin: 0; padding: 0;
+        }
+        .navigation ul li a {
+            text-decoration: none; color: #0a1929; font-weight: 600; font-size: 16px;
+            padding: 10px 0; transition: color 0.3s;
+        }
+        .navigation ul li a:hover,
+        .navigation ul li a.active { color: #00a9ff; }
+
+        .dropdown { position: relative; }
+        .dropdown-menu {
+            position: absolute; top: 100%; left: 0; background: white; min-width: 220px;
+            border-radius: 10px; box-shadow: 0 15px 40px rgba(0,169,255,0.15);
+            opacity: 0; visibility: hidden; transform: translateY(10px);
+            transition: all 0.3s; list-style: none; padding: 10px 0;
+        }
+        .dropdown:hover .dropdown-menu {
+            opacity: 1; visibility: visible; transform: translateY(0);
+        }
+        .dropdown-menu li a {
+            padding: 12px 20px !important; display: flex !important;
+            align-items: center; gap: 10px;
+        }
+
+        .header-icons {
+            display: flex; gap: 25px; align-items: center;
+        }
+        .header-icons a {
+            color: #333; text-decoration: none; position: relative;
+        }
+        .header-icons i { font-size: 20px; transition: 0.3s; }
+        .header-icons i:hover { color: #00a9ff; transform: scale(1.2); }
+        .cart-count {
+            position: absolute; top: -10px; right: -10px;
+            background: #00a9ff; color: #0a1929; font-size: 12px;
+            padding: 2px 6px; border-radius: 50%; font-weight: 600;
+        }
+
+        /* Page header minimal */
+        .page-header {
+            background: linear-gradient(135deg, #0a1929 0%, #1a3f5a 100%);
+            padding: 50px 0 40px;
+            color: white;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .page-title {
+            font-size: 44px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .page-breadcrumb a { color: #00a9ff; text-decoration: none; }
+
+        /* gallery filter (optional, kept for professional touch) */
+        .gallery-filter {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            padding: 10px 28px;
+            border: 2px solid #00a9ff;
+            border-radius: 40px;
+            color: #0a1929;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: transparent;
+        }
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: #00a9ff;
+            color: white;
+        }
+
+        /* gallery grid — only 6 items */
+        .gallery-section {
+            padding: 0 0 70px;
+            background: #f0f8ff;
+        }
+        .gallery-item {
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 28px;
+            box-shadow: 0 18px 35px rgba(0,169,255,0.12);
+            transition: all 0.4s;
+            cursor: pointer;
+        }
+        .gallery-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px rgba(0,169,255,0.3);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            transition: transform 0.7s;
+            display: block;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, #0a1929, transparent);
+            color: white;
+            padding: 30px 20px 18px;
+            transform: translateY(100%);
+            transition: transform 0.4s;
+        }
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+        .gallery-overlay h4 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .gallery-overlay p {
+            font-size: 0.85rem;
+            margin-bottom: 0;
+            color: #b0e0ff;
+        }
+        .gallery-overlay i {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 20px;
+            color: #00a9ff;
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+        .gallery-item:hover .gallery-overlay i {
+            opacity: 1;
+        }
+
+        /* ===== NEW CAROUSEL (testimonials) ===== */
+        .testimonial-carousel-section {
+            background: white;
+            padding: 70px 0;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #0a1929;
+        }
+        .section-header h2 span {
+            color: #00a9ff;
+            border-bottom: 3px solid #00a9ff;
+            padding-bottom: 5px;
+        }
+        .section-header p {
+            color: #4a5f73;
+            margin-top: 15px;
+        }
+
+        .testimonial-card {
+            background: #f0f8ff;
+            border-radius: 30px;
+            padding: 35px 25px;
+            margin: 15px;
+            box-shadow: 0 15px 35px rgba(0,169,255,0.08);
+            transition: 0.3s;
+            border: 1px solid rgba(0,169,255,0.1);
+            text-align: center;
+        }
+        .testimonial-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,169,255,0.15);
+        }
+        .client-img {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #00a9ff;
+            margin: 0 auto 18px;
+        }
+        .testimonial-card i.fa-quote-left {
+            color: #00a9ff;
+            font-size: 1.8rem;
+            opacity: 0.3;
+            margin-bottom: 12px;
+        }
+        .testimonial-card p {
+            font-style: italic;
+            color: #1e2f3e;
+            margin-bottom: 20px;
+            font-size: 1rem;
+        }
+        .testimonial-card h5 {
+            font-weight: 700;
+            color: #0a1929;
+            margin-bottom: 5px;
+        }
+        .testimonial-card span {
+            color: #00a9ff;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+        .carousel-control-prev,
+        .carousel-control-next {
+            width: 5%;
+            background: none;
+        }
+        .carousel-control-prev-icon,
+        .carousel-control-next-icon {
+            background-color: #0a1929;
+            border-radius: 50%;
+            padding: 20px;
+            background-size: 60%;
+            border: 2px solid #00a9ff;
+        }
+
+        /* Footer (exact same) */
+        .footer {
+            background: black; color: white; padding: 70px 0 20px;
+        }
+        .footer-grid {
+            display: grid; grid-template-columns: 2fr 1fr 1fr 2fr;
+            gap: 50px; margin-bottom: 50px;
+        }
+        .footer-section h4 {
+            font-size: 20px; margin-bottom: 25px; padding-bottom: 12px;
+            position: relative;
+        }
+        .footer-section h4::after {
+            content: ''; position: absolute; bottom: 0; left: 0;
+            width: 50px; height: 3px;
+            background: linear-gradient(90deg, #00a9ff, #4dc3ff);
+        }
+        .footer-section ul { list-style: none; padding: 0; }
+        .footer-section ul li { margin-bottom: 15px; }
+        .footer-section ul li a {
+            color: #b0e0ff; text-decoration: none; transition: 0.3s;
+            display: flex; align-items: center; gap: 10px;
+        }
+        .footer-section ul li a:hover {
+            color: #00a9ff; transform: translateX(10px);
+        }
+        .social-links { display: flex; gap: 15px; }
+        .social-links a {
+            width: 45px; height: 45px; background: rgba(0,169,255,0.1);
+            border-radius: 50%; display: flex; align-items: center;
+            justify-content: center; color: white; transition: 0.4s;
+            text-decoration: none;
+        }
+        .social-links a:hover {
+            background: #00a9ff; transform: translateY(-5px) rotate(360deg);
+        }
+        .newsletter-form { display: flex; gap: 10px; }
+        .newsletter-form input {
+            flex: 1; padding: 15px; border: none; border-radius: 50px;
+            background: rgba(0,169,255,0.1); color: white;
+        }
+        .newsletter-form button {
+            width: 55px; height: 55px; border: none; border-radius: 50%;
+            background: linear-gradient(45deg, #00a9ff, #4dc3ff);
+            color: #0a1929; cursor: pointer; transition: 0.4s;
+        }
+        .newsletter-form button:hover { transform: scale(1.1) rotate(360deg); }
+        .footer-bottom {
+            text-align: center; padding-top: 30px;
+            border-top: 1px solid #1a3f5a; color: #80c5ff;
+        }
+
+        @media (max-width: 992px) {
+            .footer-grid { grid-template-columns: repeat(2,1fr); }
+        }
+        @media (max-width: 768px) {
+            .footer-grid { grid-template-columns: 1fr; }
+            .page-title { font-size: 36px; }
+        }
+
+        /* toast */
+        .toast-notification {
+            position: fixed; bottom: 20px; right: 20px;
+            background: #0a1929; color: white; padding: 15px 25px;
+            border-radius: 50px; box-shadow: 0 5px 20px rgba(0,169,255,0.3);
+            transform: translateX(400px); transition: transform 0.3s ease;
+            z-index: 9999; border-left: 5px solid #00a9ff;
+        }
+        .toast-notification.show { transform: translateX(0); }
+    </style>
+</head>
+<body>
+
+    <!-- Toast -->
+    <div id="toast" class="toast-notification">
+        <i class="fas fa-check-circle" style="color: #00a9ff; margin-right: 10px;"></i>
+        <span id="toast-message">Ready</span>
+    </div>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <div class="logo">
+                <a href="home.html">
+                    <img src="https://via.placeholder.com/150x55/0a1929/00a9ff?text=BagBag" alt="BagBag Store">
+                </a>
+            </div>
+            <nav class="navigation">
+                <ul>
+                    <li><a href="home.html">Home</a></li>
+                    <li class="dropdown">
+                        <a href="w-index.html">Women <i class="fas fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#"><i class="fas fa-handbag"></i> Handbags</a></li>
+                            <li><a href="#"><i class="fas fa-shopping-bag"></i> Sling Bags</a></li>
+                            <li><a href="#"><i class="fas fa-suitcase"></i> Tote Bags</a></li>
+                            <li><a href="#"><i class="fas fa-gem"></i> Clutches</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="mens.html">Men</a></li>
+                    <li><a href="Brands.html">Brands</a></li>
+                    <li><a href="gallery (1).html" class="active">Gallery</a></li>
+                    <li><a href="contact (2).html">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="header-icons">
+                <a href="login.html"><i class="far fa-user"></i></a>
+                <a href="cart.html" style="position: relative;">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header (minimal) -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title" data-aos="fade-up">gallery</h1>
+            <div class="page-breadcrumb" data-aos="fade-up" data-aos-delay="50">
+                <a href="home.html">Home</a> / <span>Gallery</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filter Buttons (optional, nice to have) -->
+    <div class="container">
+        <div class="gallery-filter" data-aos="fade-up">
+            <button class="filter-btn active" onclick="filterGallery('all')">All</button>
+            <button class="filter-btn" onclick="filterGallery('handbags')">Handbags</button>
+            <button class="filter-btn" onclick="filterGallery('luxury')">Luxury</button>
+            <button class="filter-btn" onclick="filterGallery('backpacks')">Backpacks</button>
+        </div>
+    </div>
+
+    <!-- GALLERY GRID – exactly 6 professional pictures (high-end, minimalist, no extra) -->
+    <section class="gallery-section">
+        <div class="container">
+            <div class="row g-4" id="galleryGrid">
+                <!-- 6 items only, each with data-category, now using crisp, professional unsplash images -->
+                <!-- 1. handbag - professional leather bag -->
+                <div class="col-lg-4 col-md-6 gallery-item-box" data-category="handbags">
+                    <div class="gallery-item" data-aos="zoom-in">
+                        <a href="https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?w=1200" data-lightbox="gallery" data-title="Minimalist leather handbag">
+                            <img src="https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?w=600" alt="professional leather handbag">
+                            <div class="gallery-overlay">
+                                <i class="fas fa-search-plus"></i>
+                                <h4>structured tote</h4>
+                                <p>black · Cuyana</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <!-- 2. luxury - elegant designer bag -->
+                <div class="col-lg-4 col-md-6 gallery-item-box" data-category="luxury">
+                    <div class="gallery-item" data-aos="zoom-in" data-aos-delay="50">
+                        <a href="https://images.unsplash.com/photo-1598532163257-ae3c6b2524b6?w=1200" data-lightbox="gallery" data-title="Sophisticated quilted bag">
+                            <img src="https://images.unsplash.com/photo-1598532163257-ae3c6b2524b6?w=600" alt="luxury quilted bag">
+                            <div class="gallery-overlay">
+                                <i class="fas fa-search-plus"></i>
+                                <h4>quilted shoulder</h4>
+                                <p>Chanel · timeless</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <!-- 3. backpack - premium leather backpack -->
+                <div class="col-lg-4 col-md-6 gallery-item-box" data-category="backpacks">
+                    <div class="gallery-item" data-aos="zoom-in" data-aos-delay="100">
+                        <a href="https://images.unsplash.com/photo-1622560480654-962d14d1e9b6?w=1200" data-lightbox="gallery" data-title="Minimalist leather backpack">
+                            <img src="backpack.jpg" alt="professional backpack">
+                            <div class="gallery-overlay">
+                                <i class="fas fa-search-plus"></i>
+                                <h4>leather backpack</h4>
+                                <p>Everlane · modern</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <!-- 4. handbag - croc embossed tote -->
+                <div class="col-lg-4 col-md-6 gallery-item-box" data-category="handbags">
+                    <div class="gallery-item" data-aos="zoom-in">
+                        <a href="https://images.unsplash.com/photo-1584917865448-4d2b9b5f7b6b?w=1200" data-lightbox="gallery" data-title="Textured tote">
+                            <img src="totebags.jpg" alt="elegant tote">
+                            <div class="gallery-overlay">
+                                <i class="fas fa-search-plus"></i>
+                                <h4>crocodile tote</h4>
+                                <p>Bottega · limited</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <!-- 5. luxury - gold chain crossbody -->
+                <div class="col-lg-4 col-md-6 gallery-item-box" data-category="luxury">
+                    <div class="gallery-item" data-aos="zoom-in" data-aos-delay="50">
+                        <a href="https://images.unsplash.com/photo-1604176354204-926873b6c1b1?w=1200" data-lightbox="gallery" data-title="Evening clutch with chain">
+                            <img src="chaine clutch.jpg" alt="luxury chain bag">
+                            <div class="gallery-overlay">
+                                <i class="fas fa-search-plus"></i>
+                                <h4>chain clutch</h4>
+                                <p>Jimmy Choo · crystal</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <!-- 6. backpack - sleek travel backpack -->
+                <div class="col-lg-4 col-md-6 gallery-item-box" data-category="backpacks">
+                    <div class="gallery-item" data-aos="zoom-in" data-aos-delay="100">
+                        <a href="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=1200" data-lightbox="gallery" data-title="Waterproof travel backpack">
+                            <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600" alt="travel backpack">
+                            <div class="gallery-overlay">
+                                <i class="fas fa-search-plus"></i>
+                                <h4>adventure pack</h4>
+                                <p>The North Face · rugged</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <!-- exactly six, all high-resolution, professional product aesthetics -->
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW CAROUSAL (testimonials) – replaces video/instagram, keeps professional look -->
+    <section class="testimonial-carousel-section">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2>what our <span>clients say</span></h2>
+                <p>trusted by thousands of women worldwide</p>
+            </div>
+
+            <div id="testimonialCarousel" class="carousel slide" data-bs-ride="carousel" data-aos="zoom-in">
+                <div class="carousel-inner">
+                    <!-- first active slide (3 testimonials per slide) -->
+                    <div class="carousel-item active">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="testimonial-card">
+                                    <img src="olivia chen.jpt" class="client-img" alt="client">
+                                    <i class="fas fa-quote-left"></i>
+                                    <p>"BagBag’s quality is unmatched. My new handbag gets compliments everywhere."</p>
+                                    <h5>Olivia Chen</h5>
+                                    <span>NYC · fashion editor</span>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="testimonial-card">
+                                    <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=150" class="client-img" alt="client">
+                                    <i class="fas fa-quote-left"></i>
+                                    <p>"I bought the limited edition tote – fast shipping and authentic product."</p>
+                                    <h5>Maria G.</h5>
+                                    <span>Milan · designer</span>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="testimonial-card">
+                                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150" class="client-img" alt="client">
+                                    <i class="fas fa-quote-left"></i>
+                                    <p>"The backpack is so light yet durable. Perfect for my daily commute."</p>
+                                    <h5>James Wu</h5>
+                                    <span>architect</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- second slide -->
+                    <div class="carousel-item">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="testimonial-card">
+                                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150" class="client-img" alt="client">
+                                    <i class="fas fa-quote-left"></i>
+                                    <p>"Amazing customer service and the leather is buttery soft. Obsessed!"</p>
+                                    <h5>Sophie Martinez</h5>
+                                    <span>LA · influencer</span>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="testimonial-card">
+                                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150" class="client-img" alt="client">
+                                    <i class="fas fa-quote-left"></i>
+                                    <p>"My wife loved the anniversary gift. BagBag never disappoints."</p>
+                                    <h5>David Kim</h5>
+                                    <span>Seoul · engineer</span>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="testimonial-card">
+                                    <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=150" class="client-img" alt="client">
+                                    <i class="fas fa-quote-left"></i>
+                                    <p>"Finally a store that combines style and functionality. Highly recommend."</p>
+                                    <h5>Priya Kapoor</h5>
+                                    <span>Mumbai · entrepreneur</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- controls (professional look) -->
+                <button class="carousel-control-prev" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (exact same as original) -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h4>About BagBag</h4>
+                    <p>Your one-stop destination for premium quality bags for every occasion.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Gallery</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Feedback</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Download Catalog</h4>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-file-pdf"></i> PDF Catalog</a></li>
+                        <li><a href="#"><i class="fas fa-file-word"></i> DOC Catalog</a></li>
+                        <li><a href="#"><i class="fas fa-download"></i> Price List</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Newsletter</h4>
+                    <p>Subscribe for updates</p>
+                    <div class="newsletter-form">
+                        <input type="email" placeholder="Your email" id="newsletterEmail">
+                        <button onclick="subscribeNewsletter()"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 BagBag Store. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/js/lightbox.min.js"></script>
+    <script>
+        AOS.init({ duration: 900, once: true });
+
+        // header scroll
+        window.addEventListener('scroll', function() {
+            document.getElementById('header').classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // cart dummy
+        let cartItems = JSON.parse(localStorage.getItem('cart')) || [];
+        function updateCartCount() {
+            const total = cartItems.reduce((sum, i) => sum + (i.quantity || 1), 0);
+            document.getElementById('cartCount').textContent = total || 0;
+        }
+        updateCartCount();
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 2500);
+        }
+
+        // filter gallery (works on 6 items)
+        window.filterGallery = function(category) {
+            const items = document.querySelectorAll('.gallery-item-box');
+            const btns = document.querySelectorAll('.filter-btn');
+            btns.forEach(btn => {
+                const txt = btn.textContent.toLowerCase();
+                if ((category === 'all' && txt === 'all') || txt.includes(category))
+                    btn.classList.add('active');
+                else btn.classList.remove('active');
+            });
+            items.forEach(item => {
+                item.style.display = (category === 'all' || item.dataset.category === category) ? 'block' : 'none';
+            });
+            showToast(`Showing ${category === 'all' ? 'all bags' : category}`);
+        };
+
+        window.subscribeNewsletter = function() {
+            const email = document.getElementById('newsletterEmail').value;
+            if (email && email.includes('@')) {
+                showToast('Subscribed!');
+                document.getElementById('newsletterEmail').value = '';
+            } else alert('Valid email needed');
+        };
+
+        // lightbox
+        lightbox.option({ resizeDuration: 200, wrapAround: true, albumLabel: 'image %1 of %2' });
+
+        // manually set first filter active (all)
+        document.querySelectorAll('.filter-btn')[0].classList.add('active');
+    </script>
+</body>
+</html>

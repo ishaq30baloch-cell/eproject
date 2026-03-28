@@ -1,0 +1,409 @@
+<!-- ==================== BRANDS PAGE ==================== -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BRANDS PAGE - Top Brands | BagBag Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background: #f0f8ff; color: #0a1929; }
+        .container { max-width: 1400px; margin: 0 auto; padding: 0 40px; }
+        
+        /* Header - Same as Home Page */
+        .header {
+            background: rgba(240, 248, 255, 0.96);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(10, 25, 41, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+        }
+        .logo img { height: 55px; }
+        .navigation ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+        .navigation ul li a {
+            text-decoration: none;
+            color: #0a1929;
+            font-weight: 600;
+            padding: 10px 0;
+            transition: color 0.3s;
+        }
+        .navigation ul li a:hover,
+        .navigation ul li a.active {
+            color: #00a9ff;
+        }
+        .header-icons {
+            display: flex;
+            gap: 25px;
+        }
+        .header-icons i {
+            font-size: 20px;
+            color: #0a1929;
+            cursor: pointer;
+        }
+        
+        /* Page Title */
+        .page-title {
+            background: linear-gradient(135deg, #0a1929, #1a3f5a);
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+        }
+        .page-title h1 {
+            font-size: 36px;
+            font-weight: 700;
+        }
+        .page-title h1 i {
+            color: #00a9ff;
+            margin-right: 15px;
+        }
+        
+        /* Brands Hero */
+        .brands-hero {
+            padding: 60px 0;
+            background: linear-gradient(135deg, #e1f0fa, #ffffff);
+            text-align: center;
+        }
+        .brands-hero h2 {
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+        .brands-hero p {
+            font-size: 18px;
+            color: #1a3a4a;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* Featured Brands */
+        .featured-brands {
+            padding: 80px 0;
+            background: #ffffff;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .section-header h2 {
+            font-size: 48px;
+            font-weight: 700;
+        }
+        .section-header h2 span {
+            color: #00a9ff;
+        }
+        .brands-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+        }
+        .brand-card {
+            background: #e1f0fa;
+            border-radius: 30px;
+            padding: 50px 30px;
+            text-align: center;
+            transition: all 0.4s;
+            cursor: pointer;
+        }
+        .brand-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 30px 60px rgba(0,169,255,0.2);
+            background: white;
+        }
+        .brand-card img {
+            max-width: 180px;
+            margin-bottom: 25px;
+        }
+        .brand-card h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        .brand-card p {
+            color: #00a9ff;
+            font-weight: 600;
+        }
+        
+        /* Brand Products */
+        .brand-products {
+            padding: 80px 0;
+            background: #e1f0fa;
+        }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        .product-card {
+            background: white;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,169,255,0.08);
+        }
+        .product-image {
+            height: 250px;
+            overflow: hidden;
+        }
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .product-details {
+            padding: 20px;
+        }
+        .product-brand {
+            color: #00a9ff;
+            font-weight: 600;
+        }
+        .product-name {
+            font-size: 16px;
+            font-weight: 600;
+            margin: 8px 0;
+        }
+        .product-price {
+            font-size: 20px;
+            font-weight: 700;
+            color: #0a1929;
+        }
+        
+        /* Footer */
+        .footer {
+            background: black;
+            color: white;
+            padding: 80px 0 20px;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 2fr;
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            background: rgba(0,169,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+        }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #1a3f5a;
+        }
+        
+        @media (max-width: 1200px) {
+            .brands-grid, .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 768px) {
+            .brands-grid, .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ==================== BRANDS PAGE ==================== -->
+    <div class="page-title">
+        <div class="container">
+            <h1><i class="fas fa-tag"></i> TOP BRANDS - Borjan, Astore, Laam, GulAhmed & More</h1>
+        </div>
+    </div>
+
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <img src="https://via.placeholder.com/150x55/0a1929/00a9ff?text=BagBag" alt="BagBag">
+            </div>
+            <nav class="navigation">
+                <ul>
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="women.html">Women</a></li>
+                    <li><a href="mens.html">Men</a></li>
+                    <li><a href="Brands.html" class="active">Brands</a></li>
+                    <li><a href="gallery (1).html">Gallery</a></li>
+                    <li><a href="contact (2).html">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="header-icons">
+                <i class="far fa-user"></i>
+                <i class="fas fa-shopping-bag"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Brands Hero -->
+    <section class="brands-hero">
+        <div class="container">
+            <h2>Shop From <span style="color: #00a9ff;">Top Brands</span></h2>
+            <p>We bring you the most trusted and premium bag brands from around the world. Authentic products with manufacturer warranty.</p>
+        </div>
+    </section>
+
+    <!-- Featured Brands -->
+    <section class="featured-brands">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2>Featured <span>Brands</span></h2>
+                <p>Choose from our premium brand partners</p>
+            </div>
+            <div class="brands-grid">
+                <div class="brand-card" data-aos="zoom-in">
+                    <img src="https://via.placeholder.com/180x100/0a1929/00a9ff?text=BORJAN" alt="Borjan">
+                    <h3>Borjan</h3>
+                    <p>50+ Products</p>
+                </div>
+                <div class="brand-card" data-aos="zoom-in" data-aos-delay="100">
+                    <img src="https://via.placeholder.com/180x100/0a1929/00a9ff?text=ASTORE" alt="Astore">
+                    <h3>Astore</h3>
+                    <p>40+ Products</p>
+                </div>
+                <div class="brand-card" data-aos="zoom-in" data-aos-delay="200">
+                    <img src="https://via.placeholder.com/180x100/0a1929/00a9ff?text=LAAM" alt="Laam">
+                    <h3>Laam</h3>
+                    <p>35+ Products</p>
+                </div>
+                <div class="brand-card" data-aos="zoom-in" data-aos-delay="300">
+                    <img src="https://via.placeholder.com/180x100/0a1929/00a9ff?text=GULAHMED" alt="GulAhmed">
+                    <h3>GulAhmed</h3>
+                    <p>45+ Products</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brand Products -->
+    <section class="brand-products">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2>Popular <span>Brand Products</span></h2>
+                <p>Best selling items from top brands</p>
+            </div>
+            <div class="products-grid">
+                <div class="product-card" data-aos="fade-up">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=600&h=400&fit=crop" alt="Borjan Bag">
+                    </div>
+                    <div class="product-details">
+                        <div class="product-brand">BORJAN</div>
+                        <h3 class="product-name">Leather Handbag</h3>
+                        <div class="product-price">Rs. 4500</div>
+                    </div>
+                </div>
+                <div class="product-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1559563458-527698bf5295?w=600&h=400&fit=crop" alt="Astore Bag">
+                    </div>
+                    <div class="product-details">
+                        <div class="product-brand">ASTORE</div>
+                        <h3 class="product-name">Sling Bag</h3>
+                        <div class="product-price">Rs. 2200</div>
+                    </div>
+                </div>
+                <div class="product-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1622560480654-962d14d1a7f8?w=600&h=400&fit=crop" alt="Laam Bag">
+                    </div>
+                    <div class="product-details">
+                        <div class="product-brand">LAAM</div>
+                        <h3 class="product-name">Tote Bag</h3>
+                        <div class="product-price">Rs. 1800</div>
+                    </div>
+                </div>
+                <div class="product-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?w=600&h=400&fit=crop" alt="GulAhmed Bag">
+                    </div>
+                    <div class="product-details">
+                        <div class="product-brand">GULAHMED</div>
+                        <h3 class="product-name">Clutch</h3>
+                        <div class="product-price">Rs. 3200</div>
+                    </div>
+                </div>
+                <div class="product-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&h=400&fit=crop" alt="Borjan Backpack">
+                    </div>
+                    <div class="product-details">
+                        <div class="product-brand">BORJAN</div>
+                        <h3 class="product-name">Backpack</h3>
+                        <div class="product-price">Rs. 3500</div>
+                    </div>
+                </div>
+                <div class="product-card" data-aos="fade-up" data-aos-delay="500">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1622560480605-d83c853bc5c3?w=600&h=400&fit=crop" alt="Astore Wallet">
+                    </div>
+                    <div class="product-details">
+                        <div class="product-brand">ASTORE</div>
+                        <h3 class="product-name">Wallet Set</h3>
+                        <div class="product-price">Rs. 1200</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4>About BagBag</h4>
+                    <p>Your one-stop destination for premium quality bags.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4>Quick Links</h4>
+                    <ul style="list-style: none;">
+                        <li><a href="#" style="color: #b0e0ff; text-decoration: none;">About Us</a></li>
+                        <li><a href="#" style="color: #b0e0ff; text-decoration: none;">Contact</a></li>
+                        <li><a href="#" style="color: #b0e0ff; text-decoration: none;">Gallery</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Download</h4>
+                    <ul style="list-style: none;">
+                        <li><a href="#" style="color: #b0e0ff; text-decoration: none;">PDF Catalog</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Newsletter</h4>
+                    <input type="email" placeholder="Your email" style="padding: 10px; border-radius: 50px; border: none;">
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 BagBag Store. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>AOS.init({duration:1000});</script>
+</body>
+</html>

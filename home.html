@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HOME PAGE - BagBag Store | Premium Bags Collection</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background: #f0f8ff; color: #0a1929; overflow-x: hidden; }
+        .container { max-width: 1400px; margin: 0 auto; padding: 0 40px; }
+        @media (max-width: 768px) { .container { padding: 0 20px; } }
+        
+        /* Header */
+        .header {
+            background: rgba(240, 248, 255, 0.96);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(10, 25, 41, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+        }
+        .logo img { height: 55px; }
+        .navigation ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+        .navigation ul li a {
+            text-decoration: none;
+            color: #0a1929;
+            font-weight: 600;
+            padding: 10px 0;
+            transition: color 0.3s;
+        }
+        .navigation ul li a:hover,
+        .navigation ul li a.active {
+            color: #00a9ff;
+        }
+        .header-icons {
+            display: flex;
+            gap: 25px;
+            position: relative;
+        }
+        .header-icons i {
+            font-size: 20px;
+            color: #0a1929;
+            cursor: pointer;
+        }
+        /* Cart badge */
+        .cart-icon-wrapper {
+            position: relative;
+        }
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #00a9ff;
+            color: white;
+            font-size: 12px;
+            font-weight: 600;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Page Title */
+        .page-title {
+            background: linear-gradient(135deg, #0a1929, #1a3f5a);
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+        }
+        .page-title h1 {
+            font-size: 36px;
+            font-weight: 700;
+        }
+        .page-title h1 i {
+            color: #00a9ff;
+            margin-right: 15px;
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            padding: 60px 0;
+            background: linear-gradient(135deg, #e1f0fa, #ffffff);
+        }
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        .hero-text h1 {
+            font-size: 52px;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+        .hero-text h1 span {
+            color: #00a9ff;
+        }
+        .hero-text p {
+            font-size: 18px;
+            color: #1a3a4a;
+            margin-bottom: 30px;
+        }
+        .btn-primary {
+            padding: 15px 40px;
+            background: linear-gradient(45deg, #0a1929, #1a3f5a);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .hero-image img {
+            width: 100%;
+            border-radius: 30px;
+            box-shadow: 0 30px 60px rgba(0,169,255,0.2);
+        }
+        
+        /* Categories */
+        .category-section {
+            padding: 80px 0;
+            background: #ffffff;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .section-header h2 {
+            font-size: 48px;
+            font-weight: 700;
+        }
+        .section-header h2 span {
+            color: #00a9ff;
+        }
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+        .category-card {
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,169,255,0.1);
+            cursor: pointer;
+            position: relative;
+            height: 300px;
+        }
+        .category-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .category-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(10,25,41,0.9), rgba(0,169,255,0.3));
+            display: flex;
+            align-items: flex-end;
+            padding: 30px;
+            color: white;
+        }
+        .category-overlay h3 { font-size: 24px; }
+        
+        /* Products Grid */
+        .featured-section {
+            padding: 80px 0;
+            background: #e1f0fa;
+        }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        .product-card {
+            background: white;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,169,255,0.08);
+        }
+        .product-image {
+            height: 300px;
+            overflow: hidden;
+        }
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .product-details {
+            padding: 25px;
+        }
+        .product-brand {
+            color: #00a9ff;
+            font-weight: 600;
+        }
+        .product-name {
+            font-size: 18px;
+            font-weight: 700;
+            margin: 10px 0;
+        }
+        .product-price {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        .current-price {
+            font-size: 24px;
+            font-weight: 800;
+            color: #0a1929;
+        }
+        .old-price {
+            color: #7f8c8d;
+            text-decoration: line-through;
+        }
+        .add-to-cart {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(45deg, #0a1929, #1a3f5a);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: 0.2s;
+        }
+        .add-to-cart:hover {
+            opacity: 0.9;
+            transform: scale(0.98);
+        }
+        
+        /* Brands */
+        .brands-section {
+            padding: 80px 0;
+            background: white;
+        }
+        .brands-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+        .brand-item {
+            background: #e1f0fa;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+        }
+        .brand-item img {
+            max-width: 150px;
+            filter: grayscale(100%);
+        }
+        
+        /* Features */
+        .features-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #0a1929, #1a3f5a);
+            color: white;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 30px;
+        }
+        .feature-item {
+            text-align: center;
+            padding: 30px;
+            background: rgba(0,169,255,0.1);
+            border-radius: 20px;
+        }
+        .feature-item i {
+            font-size: 48px;
+            color: #00a9ff;
+            margin-bottom: 20px;
+        }
+        
+        /* Footer */
+        .footer {
+            background: black;
+            color: white;
+            padding: 80px 0 20px;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 2fr;
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            background: rgba(0,169,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+        }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #1a3f5a;
+        }
+
+        /* ========== CART OVERLAY (fixed panel) ========== */
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 380px;
+            height: 100vh;
+            background: white;
+            box-shadow: -5px 0 30px rgba(0,0,0,0.2);
+            z-index: 2000;
+            transition: right 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            border-left: 4px solid #00a9ff;
+        }
+        .cart-overlay.open {
+            right: 0;
+        }
+        .cart-header {
+            padding: 25px;
+            background: #0a1929;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .cart-header h3 {
+            font-size: 24px;
+        }
+        .cart-header h3 i {
+            color: #00a9ff;
+            margin-right: 10px;
+        }
+        .close-cart {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+        }
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            background: #f9fcff;
+        }
+        .cart-item {
+            display: flex;
+            gap: 15px;
+            background: white;
+            border-radius: 16px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.05);
+            border: 1px solid #e0f0ff;
+        }
+        .cart-item-img {
+            width: 70px;
+            height: 70px;
+            border-radius: 12px;
+            object-fit: cover;
+        }
+        .cart-item-details {
+            flex: 1;
+        }
+        .cart-item-title {
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        .cart-item-price {
+            color: #00a9ff;
+            font-weight: 600;
+        }
+        .cart-item-remove {
+            color: #ff4444;
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: 6px;
+            display: inline-block;
+        }
+        .cart-footer {
+            padding: 25px;
+            background: #f0f8ff;
+            border-top: 2px solid #00a9ff;
+        }
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        .checkout-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(45deg, #0a1929, #1a3f5a);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .empty-cart-msg {
+            text-align: center;
+            padding: 40px 20px;
+            color: #7f8c8d;
+        }
+        .overlay-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.4);
+            z-index: 1999;
+            display: none;
+        }
+        .overlay-bg.show {
+            display: block;
+        }
+        
+        @media (max-width: 1200px) {
+            .category-grid,
+            .products-grid,
+            .brands-grid,
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 768px) {
+            .category-grid,
+            .products-grid,
+            .brands-grid,
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            .cart-overlay { width: 100%; right: -100%; }
+        }
+    </style>
+</head>
+<body>
+    <!-- ==================== HOME PAGE ==================== -->
+    <div class="page-title">
+        <div class="container">
+            <h1><i class="fas fa-home"></i> BagBag Store</h1>
+        </div>
+    </div>
+
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <img src="https://via.placeholder.com/150x55/0a1929/00a9ff?text=BagBag" alt="BagBag">
+            </div>
+            <nav class="navigation">
+                <ul>
+                    <li><a href="home.html" class="active">Home</a></li>
+                    <li><a href="women.html">Women</a></li>
+                    <li><a href="mens.html">Men</a></li>
+                    <li><a href="Brands.html">Brands</a></li>
+                    <li><a href="gallery (1).html">Gallery</a></li>
+                    <li><a href="contact (2).html">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="header-icons">
+                <i class="far fa-user"></i>
+                <div class="cart-icon-wrapper" id="cartIconWrapper">
+                    <i class="fas fa-shopping-bag" id="cartToggleBtn"></i>
+                    <span class="cart-count" id="cartCountBadge">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section with Pictures -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text" data-aos="fade-right">
+                    <h1>Discover Your <span>Perfect Style</span> with Premium Bags</h1>
+                    <p>Explore our exclusive collection of handbags, sling bags, totes and clutches from top brands. Quality guaranteed with 1 year warranty.</p>
+                    <button class="btn-primary">Shop Now</button>
+                </div>
+                <div class="hero-image" data-aos="fade-left">
+                    <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&h=400&fit=crop" alt="Hero Bag">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories with Pictures -->
+    <section class="category-section">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2>Shop by <span>Category</span></h2>
+                <p>Find the perfect bag for every occasion</p>
+            </div>
+            <div class="category-grid">
+                <div class="category-card" data-aos="fade-up">
+                    <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600&h=400&fit=crop" alt="Handbags">
+                    <div class="category-overlay">
+                        <div>
+                            <h3>Handbags</h3>
+                            <p>Starting Rs. 4000</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="category-card" data-aos="fade-up" data-aos-delay="100">
+                    <img src="https://images.unsplash.com/photo-1594223274512-ad4803739b7c?w=600&h=400&fit=crop" alt="Sling Bags">
+                    <div class="category-overlay">
+                        <div>
+                            <h3>Sling Bags</h3>
+                            <p>Starting Rs. 1299</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="category-card" data-aos="fade-up" data-aos-delay="200">
+                    <img src="https://images.unsplash.com/photo-1622560480605-d83c853bc5c3?w=600&h=400&fit=crop" alt="Tote Bags">
+                    <div class="category-overlay">
+                        <div>
+                            <h3>Tote Bags</h3>
+                            <p>Starting Rs. 999</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="category-card" data-aos="fade-up" data-aos-delay="300">
+                    <img src="https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?w=600&h=400&fit=crop" alt="Clutches">
+                    <div class="category-overlay">
+                        <div>
+                            <h3>Clutches</h3>
+                            <p>Starting Rs. 5000</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products with Pictures (fixed totebag image) -->
+    <section class="featured-section">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2>Featured <span>Products</span></h2>
+                <p>Most loved bags by our customers</p>
+            </div>
+            <div class="products-grid">
+                <div class="product-card" data-aos="fade-up">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=600&h=400&fit=crop" alt="Handbag">
+                    </div>
+                    <div class="product-details">
+                        <div class="product-brand">ASTORE</div>
+                        <h3 class="product-name">Designer Handbag</h3>
+                        <div class="product-price">
+                            <span class="current-price">Rs. 3000</span>
+                            <span class="old-price">Rs. 5000</span>
+                        </div>
+                        <button class="add-to-cart" data-name="Designer Handbag" data-price="3000" data-image="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=600&h=400&fit=crop">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1559563458-527698bf5295?w=600&h=400&fit=crop" alt="Sling Bag">
+                    </div>
+                    <div class="product-details">
+                        <div class="product-brand">LAAM</div>
+                        <h3 class="product-name">Trendy Sling Bag</h3>
+                        <div class="product-price">
+                            <span class="current-price">Rs. 1350</span>
+                            <span class="old-price">Rs. 2550</span>
+                        </div>
+                        <button class="add-to-cart" data-name="Trendy Sling Bag" data-price="1350" data-image="https://images.unsplash.com/photo-1559563458-527698bf5295?w=600&h=400&fit=crop">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="product-image">
+                        <!-- fixed: replaced local totebag.jpg with unsplash tote -->
+                        <img src="https://images.unsplash.com/photo-1591561954555-607968c989ab?w=600&h=400&fit=crop" alt="Tote Bag">
+                    </div>
+                    <div class="product-details">
+                        <div class="product-brand">GULAHMED</div>
+                        <h3 class="product-name">Canvas Tote</h3>
+                        <div class="product-price">
+                            <span class="current-price">Rs. 800</span>
+                            <span class="old-price">Rs. 1500</span>
+                        </div>
+                        <button class="add-to-cart" data-name="Canvas Tote" data-price="800" data-image="https://images.unsplash.com/photo-1591561954555-607968c989ab?w=600&h=400&fit=crop">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brands Section -->
+    <section class="brands-section">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2>Top <span>Brands</span></h2>
+                <p>Choose from premium quality brands</p>
+            </div>
+            <div class="brands-grid">
+                <div class="brand-item"><img src="https://via.placeholder.com/150x80/0a1929/00a9ff?text=BORJAN" alt="Borjan"></div>
+                <div class="brand-item"><img src="https://via.placeholder.com/150x80/0a1929/00a9ff?text=ASTORE" alt="Astore"></div>
+                <div class="brand-item"><img src="https://via.placeholder.com/150x80/0a1929/00a9ff?text=LAAM" alt="Laam"></div>
+                <div class="brand-item"><img src="https://via.placeholder.com/150x80/0a1929/00a9ff?text=GULAHMED" alt="GulAhmed"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features-section">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-item"><i class="fas fa-truck"></i><h3>Free Delivery</h3><p>On orders above Rs. 5000</p></div>
+                <div class="feature-item"><i class="fas fa-undo-alt"></i><h3>Easy Returns</h3><p>15-day policy</p></div>
+                <div class="feature-item"><i class="fas fa-tag"></i><h3>Best Offers</h3><p>Up to 20% off</p></div>
+                <div class="feature-item"><i class="fas fa-shield-alt"></i><h3>1 Year Warranty</h3><p>On all products</p></div>
+                <div class="feature-item"><i class="fas fa-credit-card"></i><h3>EMI Available</h3><p>No cost EMI</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4>About BagBag</h4>
+                    <p>Your one-stop destination for premium quality bags.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4>Quick Links</h4>
+                    <ul style="list-style: none;">
+                        <li><a href="#" style="color: #b0e0ff; text-decoration: none;">About Us</a></li>
+                        <li><a href="#" style="color: #b0e0ff; text-decoration: none;">Contact</a></li>
+                        <li><a href="#" style="color: #b0e0ff; text-decoration: none;">Gallery</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Download</h4>
+                    <ul style="list-style: none;">
+                        <li><a href="#" style="color: #b0e0ff; text-decoration: none;">PDF Catalog</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Newsletter</h4>
+                    <input type="email" placeholder="Your email" style="padding: 10px; border-radius: 50px; border: none;">
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 BagBag Store. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========== CART OVERLAY ========== -->
+    <div class="overlay-bg" id="overlayBg"></div>
+    <div class="cart-overlay" id="cartPanel">
+        <div class="cart-header">
+            <h3><i class="fas fa-shopping-bag"></i> Your Cart</h3>
+            <button class="close-cart" id="closeCartBtn">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItemsContainer">
+            <div class="empty-cart-msg">Your cart is empty. Start adding items!</div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotalAmount">Rs. 0</span>
+            </div>
+            <button class="checkout-btn">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({duration:1000});
+
+        // ========== CART FUNCTIONALITY (fix "add to cart" button) ==========
+        let cart = JSON.parse(localStorage.getItem('bagbagCart')) || [];
+
+        // DOM elements
+        const cartPanel = document.getElementById('cartPanel');
+        const overlayBg = document.getElementById('overlayBg');
+        const cartToggleBtn = document.getElementById('cartToggleBtn');
+        const closeCartBtn = document.getElementById('closeCartBtn');
+        const cartItemsContainer = document.getElementById('cartItemsContainer');
+        const cartTotalSpan = document.getElementById('cartTotalAmount');
+        const cartCountBadge = document.getElementById('cartCountBadge');
+
+        // Open / close functions
+        function openCart() {
+            cartPanel.classList.add('open');
+            overlayBg.classList.add('show');
+            renderCartItems();
+        }
+        function closeCart() {
+            cartPanel.classList.remove('open');
+            overlayBg.classList.remove('show');
+        }
+
+        // Toggle cart
+        cartToggleBtn.addEventListener('click', openCart);
+        closeCartBtn.addEventListener('click', closeCart);
+        overlayBg.addEventListener('click', closeCart);
+
+        // Add to cart
+        document.querySelectorAll('.add-to-cart').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                const name = btn.dataset.name;
+                const price = parseInt(btn.dataset.price);
+                const image = btn.dataset.image;
+
+                // check if product already in cart? we can increment quantity if needed, but simpler: push new item with qty 1.
+                const existing = cart.find(item => item.name === name);
+                if (existing) {
+                    existing.quantity = (existing.quantity || 1) + 1;
+                } else {
+                    cart.push({ name, price, image, quantity: 1 });
+                }
+
+                updateCartStorage();
+                renderCartItems();
+                openCart(); // open cart panel on add
+            });
+        });
+
+        // Remove from cart
+        function removeFromCart(indexToRemove) {
+            cart.splice(indexToRemove, 1);
+            updateCartStorage();
+            renderCartItems();
+        }
+
+        // Update totals and badge
+        function updateCartStorage() {
+            localStorage.setItem('bagbagCart', JSON.stringify(cart));
+            const totalItems = cart.reduce((acc, item) => acc + (item.quantity || 1), 0);
+            cartCountBadge.textContent = totalItems;
+        }
+
+        // Render cart items in panel
+        function renderCartItems() {
+            if (!cartItemsContainer) return;
+
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '<div class="empty-cart-msg">Your cart is empty. Start adding items!</div>';
+                cartTotalSpan.textContent = 'Rs. 0';
+                cartCountBadge.textContent = '0';
+                return;
+            }
+
+            let html = '';
+            let total = 0;
+            cart.forEach((item, idx) => {
+                const qty = item.quantity || 1;
+                const itemTotal = item.price * qty;
+                total += itemTotal;
+
+                html += `
+                    <div class="cart-item">
+                        <img src="${item.image}" class="cart-item-img" alt="${item.name}">
+                        <div class="cart-item-details">
+                            <div class="cart-item-title">${item.name} ${qty > 1 ? '(x' + qty + ')' : ''}</div>
+                            <div class="cart-item-price">Rs. ${item.price} each</div>
+                            <div class="cart-item-remove" data-index="${idx}"><i class="fas fa-trash-alt"></i> Remove</div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            cartItemsContainer.innerHTML = html;
+            cartTotalSpan.textContent = `Rs. ${total}`;
+            cartCountBadge.textContent = cart.reduce((acc, it) => acc + (it.quantity || 1), 0);
+
+            // Attach remove events
+            document.querySelectorAll('.cart-item-remove').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const index = parseInt(btn.dataset.index);
+                    removeFromCart(index);
+                });
+            });
+        }
+
+        // Initial render on page load
+        renderCartItems();
+        updateCartStorage(); // sync badge
+
+        // Fix for "totebags.jpg" - replaced with unsplash live link in product card above.
+    </script>
+</body>
+</html>
